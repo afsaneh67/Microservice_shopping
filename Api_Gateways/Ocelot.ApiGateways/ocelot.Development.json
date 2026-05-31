@@ -1,0 +1,94 @@
+{
+    "Routes": [
+        // /Catalog to GetAllProducts
+        {
+            "DownstreamPathTemplate": "/api/v1/Catalog/GetAllProducts",
+            "DownstreamScheme": "http",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "catalog.api",
+                    "Port": 8080
+                }
+            ],
+            "UpstreamPathTemplate": "/Catalog",
+            "UpstreamHttpMethod": [ "GET", "POST", "PUT" ],
+            //Authentication
+            //"AuthenticationOptions": {
+            //    "AuthenticationProviderKey": "CatalogAuthScheme",
+            //    "AllowedScopes": [ "catalogapi.read", "catalogapi.write" ],
+            //    "Authority": "https://host.docker.internal:9009", //Identity URL
+            //    "RequireHttpsMetadata": false
+            //},
+            //important
+            "DelegatingHandlers": [ "CorrelationDelegateHandler" ]
+        },
+        // /Catalog/GetAllProducts to GetAllProducts
+        {
+            "DownstreamPathTemplate": "/api/v1/Catalog/GetAllProducts",
+            "DownstreamScheme": "http",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "catalog.api",
+                    "Port": 8080
+                }
+            ],
+            "UpstreamPathTemplate": "/Catalog/GetAllProducts",
+            "UpstreamHttpMethod": [ "GET", "DELETE" ],
+            //Authentication
+            //"AuthenticationOptions": {
+            //    "AuthenticationProviderKey": "CatalogAuthScheme",
+            //    "AllowedScopes": [ "catalogapi.read", "catalogapi.write" ],
+            //    "Authority": "https://host.docker.internal:9009",
+            //    "RequireHttpsMetadata": false
+            //},
+            //important
+            "DelegatingHandlers": [ "CorrelationDelegateHandler" ]
+        },
+        // CreateBasket
+        {
+            "DownstreamPathTemplate": "/api/v1/Basket/CreateBasket",
+            "DownstreamScheme": "http",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "basket.api",
+                    "Port": 8080
+                }
+            ],
+            "UpstreamPathTemplate": "/Basket/CreateBasket",
+            "UpstreamHttpMethod": [ "POST" ]
+            //Authentication
+            //"AuthenticationOptions": {
+            //    "AuthenticationProviderKey": "BasketAuthScheme",
+            //    "AllowedScopes": [ "basketapi" ],
+            //    "Authority": "https://host.docker.internal:9009",
+            //    "RequireHttpsMetadata": false
+            //},
+            //"DelegatingHandlers": [ "CorrelationDelegateHandler" ]
+        },
+        // Discount
+        {
+            "DownstreamPathTemplate": "/api/v1/Discount/{productName}",
+            "DownstreamScheme": "http",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "discount.api",
+                    "Port": 8080
+                }
+            ],
+            "UpstreamPathTemplate": "/Discount/{productName}",
+            "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+            ////Authentication
+            //"AuthenticationOptions": {
+            //    "AuthenticationProviderKey": "BasketAuthScheme",
+            //    "AllowedScopes": [ "basketapi" ],
+            //    "Authority": "https://host.docker.internal:9009",
+            //    "RequireHttpsMetadata": false
+            //},
+            //important
+            "DelegatingHandlers": [ "CorrelationDelegateHandler" ]
+        }
+    ],
+    "GlobalConfiguration": {
+        "BaseUrl": "http://localhost:9010"
+    }
+}

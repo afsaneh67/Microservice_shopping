@@ -1,0 +1,34 @@
+﻿syntax="proto3";
+
+//service define
+service DiscountProtoService{
+	rpc CreateDiscount(CreateDiscountRequest) returns(CouponModel);
+	rpc GetDiscountByName(GetDiscountByNameRequest) returns(CouponModel);
+	rpc GetDiscountById(GetdiscountByIdRequest) returns(CouponModel);
+	rpc DeleteDiscountById(DeleteDiscountByIdRequest) returns(DeleteDiscountResponse);
+	rpc DeleteDiscountByName(DeleteDiscountByNameRequest) returns(DeleteDiscountResponse);
+	rpc UpdateDiscount(UpdateDiscountRequest) returns(CouponModel);
+}
+
+//Requset
+
+message CreateDiscountRequest{CouponModel coupon=1;}
+message GetDiscountByNameRequest{string productName=1;}
+message GetdiscountByIdRequest{string productId=1;}
+message DeleteDiscountByIdRequest{string productId=1;}
+message DeleteDiscountByNameRequest{string productName=1;}
+message UpdateDiscountRequest{CouponModel coupon=1;}
+
+
+//Response
+message CouponModel{
+	int32 id=1;
+	string productName=2;
+	string description=3;
+	int32 amount=4;
+	string productId=5;
+}
+
+message DeleteDiscountResponse{
+	bool success=1;
+}
