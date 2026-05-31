@@ -13,6 +13,7 @@ using Ordering.Infrustucture.Data;
 namespace Ordering.Infrustucture.Services;
 public class GenericRepository<T>(OrderContext context) : IGenericRepository<T> where T : BaseEntity
 {
+    //test
     public async Task<T> AddAsync(T entity)
     {
         context.Set<T>().Add(entity);
